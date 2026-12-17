@@ -1,0 +1,45 @@
+name: Release to Github
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: ./
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Runner Common Setup
+        uses: mridang/action-runner-common@v1
+
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Swift
+        uses: swift-actions/setup-swift@v3
+        with:
+          swift-version: "6.4"
+          skip-verify-signature: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+          cache-dependency-path: '.releaserc.json'
+
+      - name: Run semantic-release
+        uses: mridang/action-semantic-release@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}

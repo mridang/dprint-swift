@@ -1,0 +1,39 @@
+{
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "perl -pi -e \"s/static let version = \\\"[^\\\"]*\\\"/static let version = \\\"${nextRelease.version}\\\"/\" Sources/DprintSwiftPlugin/PluginInfo.swift"
+      }
+    ],
+    [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "make build"
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "successComment": false,
+        "failComment": false,
+        "assets": [
+          {
+            "path": "build/*.wasm"
+          }
+        ]
+      }
+    ],
+    [
+      "@semantic-release/git",
+      {
+        "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}",
+        "assets": [
+          "Sources/DprintSwiftPlugin/PluginInfo.swift"
+        ]
+      }
+    ]
+  ]
+}

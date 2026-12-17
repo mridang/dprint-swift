@@ -1,0 +1,33 @@
+name: Lint Code (swiftlint)
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: ./
+
+jobs:
+  code-linting:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Runner Common Setup
+        uses: mridang/action-runner-common@v1
+
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Install SwiftLint
+        run: |
+          curl -sSL "https://github.com/realm/SwiftLint/releases/download/0.58.2/swiftlint_linux.zip" -o /tmp/sl.zip
+          unzip -q /tmp/sl.zip -d /tmp/sl
+          sudo install -m 755 /tmp/sl/swiftlint /usr/local/bin/
+          swiftlint version
+
+      - name: Run SwiftLint
+        run: swiftlint lint --strict Sources Tests

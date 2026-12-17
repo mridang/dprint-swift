@@ -1,0 +1,44 @@
+name: Run Tests (swift test)
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: ./
+
+jobs:
+  app-testing:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Runner Common Setup
+        uses: mridang/action-runner-common@v1
+
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Swift
+        uses: swift-actions/setup-swift@v3
+        with:
+          swift-version: "6.4"
+          skip-verify-signature: true
+
+      - name: Build
+        run: swift build
+
+      - name: Test
+        run: |
+          mkdir -p .out
+          swift test --enable-code-coverage --xunit-output .out/junit.xml
+
+      - name: Generate coverage report
+        if: always()
+        uses: mridang/action-test-reporter@v3
+        with:
+          results-path: '.out/junit-swift-testing.xml'
+          coverage-path: '.build/**/debug/codecov/dprint-swift.json'
