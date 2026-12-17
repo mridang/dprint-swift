@@ -18,7 +18,7 @@ private func put(_ text: String) -> UInt32 { put(Array(text.utf8)) }
 
 private func jsonString(_ object: Any) -> String {
     guard let data = try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]) else { return "null" }
-    return String(decoding: data, as: UTF8.self)
+    return utf8String(data)
 }
 
 private func parseObject(_ bytes: [UInt8]) -> [String: Any] {
@@ -70,7 +70,7 @@ func getConfigFileMatching(_ id: UInt32) -> UInt32 { put(jsonString(PluginInfo.f
 func setOverrideConfig() { overrideConfig = parseObject(shared) }
 
 @_expose(wasm, "set_file_path") @_cdecl("set_file_path")
-func setFilePath() { filePath = String(decoding: shared, as: UTF8.self) }
+func setFilePath() { filePath = utf8String(shared) }
 
 @_expose(wasm, "format") @_cdecl("format")
 func format(_ id: UInt32) -> UInt32 {
@@ -79,7 +79,7 @@ func format(_ id: UInt32) -> UInt32 {
         return 2
     }
     let outcome = PluginFormatter.format(
-        source: String(decoding: shared, as: UTF8.self),
+        source: utf8String(shared),
         filePath: filePath,
         configuration: base.overriding(overrideConfig)
     )
@@ -100,3 +100,7 @@ func getFormattedText() -> UInt32 { put(formatted) }
 
 @_expose(wasm, "get_error_text") @_cdecl("get_error_text")
 func getErrorText() -> UInt32 { put(errorText) }
+
+private func utf8String(_ bytes: some Sequence<UInt8>) -> String {
+    String(bytes: Array(bytes), encoding: .utf8) ?? ""
+}
