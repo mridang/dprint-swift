@@ -2,7 +2,7 @@ import Foundation
 
 /// The static facts dprint asks the plugin for.
 public enum PluginInfo {
-    public static let version = "0.0.0"
+    public static let version = "1.0.0"
 
     public static var json: [String: Any] {
         [
