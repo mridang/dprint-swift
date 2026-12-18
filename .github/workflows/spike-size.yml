@@ -14,12 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - variant: baseline
-            flags: ""
-          - variant: osize
-            flags: "-Xswiftc -Osize"
-          - variant: osize-noreflect
-            flags: "-Xswiftc -Osize -Xswiftc -Xfrontend -Xswiftc -disable-reflection-metadata"
+          - variant: unchecked
+            flags: "-Xswiftc -Osize -Xswiftc -enforce-exclusivity=unchecked -Xswiftc -Xfrontend -Xswiftc -disable-reflection-metadata"
+          - variant: cmo
+            flags: "-Xswiftc -Osize -Xswiftc -enforce-exclusivity=unchecked -Xswiftc -Xfrontend -Xswiftc -disable-reflection-metadata -Xswiftc -cross-module-optimization"
     steps:
       - name: Runner Common Setup
         uses: mridang/action-runner-common@v1
@@ -51,12 +49,21 @@ jobs:
           WO=/tmp/bin/node_modules/binaryen/bin/wasm-opt
           $WO -all --strip-debug --strip-dwarf --strip-producers /tmp/unstripped.wasm -o /tmp/stripped.wasm
           $WO -all -Oz --strip-debug --strip-dwarf --strip-producers /tmp/unstripped.wasm -o /tmp/oz.wasm
+          $WO -all -Oz --converge --flatten --rereloop --dce --vacuum --strip-debug --strip-dwarf --strip-producers /tmp/unstripped.wasm -o /tmp/oz2.wasm
           {
             echo "### ${{ matrix.variant }}"
             echo "unstripped: $(stat -c %s /tmp/unstripped.wasm)"
             echo "stripped: $(stat -c %s /tmp/stripped.wasm)"
             echo "stripped + wasm-opt -Oz: $(stat -c %s /tmp/oz.wasm)"
+            echo "wasm-opt -Oz --converge extra passes: $(stat -c %s /tmp/oz2.wasm)"
           } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Twiggy
+        run: |
+          cargo install --locked twiggy
+          twiggy top -n 25 /tmp/unstripped.wasm | tee /tmp/twiggy.txt
+          { echo '```'; cat /tmp/twiggy.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          twiggy garbage -n 15 /tmp/unstripped.wasm | head -20
 
       - name: Breakdown by module
         run: |
