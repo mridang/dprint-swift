@@ -14,4 +14,15 @@ struct PluginInfoTests {
     @Test func doesNotClaimRangeFormatting() {
         #expect(PluginInfo.json["supportsRangeFormatting"] == .bool(false))
     }
+
+    @Test func pointsToTheReleasedConfigSchema() {
+        #expect(
+            PluginInfo.json["configSchemaUrl"]
+                == .string("https://github.com/mridang/dprint-swift/releases/latest/download/schema.json"))
+    }
+
+    @Test func carriesTheFullLicenseText() {
+        #expect(PluginInfo.licenseText.contains("Apache License"))
+        #expect(PluginInfo.licenseText.contains("END OF TERMS AND CONDITIONS"))
+    }
 }
