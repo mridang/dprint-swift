@@ -41,5 +41,6 @@ build: patch-deps
 		-Xswiftc -static-stdlib -Xswiftc -Osize -Xlinker --strip-all
 	mkdir -p build
 	npm install --no-save --no-package-lock --prefix .build/binaryen binaryen
-	.build/binaryen/node_modules/binaryen/bin/wasm-opt -all -Oz --strip-debug --strip-dwarf --strip-producers \
+	.build/binaryen/node_modules/binaryen/bin/wasm-opt --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+		--enable-mutable-globals --enable-multivalue --enable-reference-types -Oz --strip-debug --strip-dwarf --strip-producers \
 		.build/release/dprint-plugin-swift.wasm -o build/swift.wasm
