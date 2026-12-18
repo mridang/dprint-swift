@@ -16,9 +16,8 @@ struct PluginInfoTests {
     }
 
     @Test func pointsToTheReleasedConfigSchema() {
-        #expect(
-            PluginInfo.json["configSchemaUrl"]
-                == .string("https://github.com/mridang/dprint-swift/releases/latest/download/schema.json"))
+        let url = "https://github.com/mridang/dprint-swift/releases/latest/download/schema.json"
+        #expect(PluginInfo.json["configSchemaUrl"] == .string(url))
     }
 
     @Test func carriesTheFullLicenseText() {
