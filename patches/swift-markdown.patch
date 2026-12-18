@@ -1,0 +1,237 @@
+diff --git a/Sources/Markdown/Base/Document.swift b/Sources/Markdown/Base/Document.swift
+index ab84b4d..fdfc960 100644
+--- a/Sources/Markdown/Base/Document.swift
++++ b/Sources/Markdown/Base/Document.swift
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A markup element representing the top level of a whole document.
+ ///
+@@ -55,7 +55,7 @@ public extension Document {
+     /// - parameter file: a file URL from which to load Markdown text to parse.
+     /// - parameter options: options for parsing Markdown text.
+     init(parsing file: URL, options: ParseOptions = []) throws {
+-        let string = try String(contentsOf: file)
++        let string = try String(contentsOf: file, encoding: .utf8)
+         if options.contains(.parseBlockDirectives) {
+             self = BlockDirectiveParser.parse(string, source: file,
+                                               options: options)
+diff --git a/Sources/Markdown/Base/RawMarkup.swift b/Sources/Markdown/Base/RawMarkup.swift
+index a4dabe2..3a5eab1 100644
+--- a/Sources/Markdown/Base/RawMarkup.swift
++++ b/Sources/Markdown/Base/RawMarkup.swift
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// The data specific to a kind of markup element.
+ ///
+diff --git a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenAbstract.swift b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenAbstract.swift
+index 96679bc..681b674 100644
+--- a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenAbstract.swift	
++++ b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenAbstract.swift	
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A parsed Doxygen `\abstract` command.
+ ///
+diff --git a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenDiscussion.swift b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenDiscussion.swift
+index 6f72fdc..0375729 100644
+--- a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenDiscussion.swift	
++++ b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenDiscussion.swift	
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A parsed Doxygen `\discussion` command.
+ ///
+diff --git a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenNote.swift b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenNote.swift
+index df9e5ea..2ff377c 100644
+--- a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenNote.swift	
++++ b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenNote.swift	
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A parsed Doxygen `\note` command.
+ ///
+diff --git a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenParameter.swift b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenParameter.swift
+index 3f4df5a..d60b88b 100644
+--- a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenParameter.swift	
++++ b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenParameter.swift	
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A parsed Doxygen `\param` command.
+ ///
+diff --git a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenReturns.swift b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenReturns.swift
+index 2a014b3..c66b000 100644
+--- a/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenReturns.swift	
++++ b/Sources/Markdown/Block Nodes/Block Container Blocks/Doxygen Commands/DoxygenReturns.swift	
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A parsed Doxygen `\returns`, `\return`, or `\result` command.
+ ///
+diff --git a/Sources/Markdown/Infrastructure/SourceLocation.swift b/Sources/Markdown/Infrastructure/SourceLocation.swift
+index a7de408..0c4f96c 100644
+--- a/Sources/Markdown/Infrastructure/SourceLocation.swift
++++ b/Sources/Markdown/Infrastructure/SourceLocation.swift
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A location in a source file.
+ public struct SourceLocation: Hashable, CustomStringConvertible, Comparable, Sendable {
+diff --git a/Sources/Markdown/Interpretive Nodes/Aside.swift b/Sources/Markdown/Interpretive Nodes/Aside.swift
+index f584a6a..d58b1ff 100644
+--- a/Sources/Markdown/Interpretive Nodes/Aside.swift	
++++ b/Sources/Markdown/Interpretive Nodes/Aside.swift	
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// An auxiliary aside element interpreted from a block quote.
+ ///
+diff --git a/Sources/Markdown/Parser/BlockDirectiveParser.swift b/Sources/Markdown/Parser/BlockDirectiveParser.swift
+index c22f003..43c9084 100644
+--- a/Sources/Markdown/Parser/BlockDirectiveParser.swift
++++ b/Sources/Markdown/Parser/BlockDirectiveParser.swift
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ struct PendingBlockDirective {
+     enum ParseState {
+diff --git a/Sources/Markdown/Parser/CommonMarkConverter.swift b/Sources/Markdown/Parser/CommonMarkConverter.swift
+index 510bbfd..3bfee4a 100644
+--- a/Sources/Markdown/Parser/CommonMarkConverter.swift
++++ b/Sources/Markdown/Parser/CommonMarkConverter.swift
+@@ -10,7 +10,7 @@
+ 
+ import cmark_gfm
+ import cmark_gfm_extensions
+-import Foundation
++import FoundationEssentials
+ 
+ /// String-based CommonMark node type identifiers.
+ ///
+diff --git a/Sources/Markdown/Parser/LazySplitLines.swift b/Sources/Markdown/Parser/LazySplitLines.swift
+index 398cda8..2bb7654 100644
+--- a/Sources/Markdown/Parser/LazySplitLines.swift
++++ b/Sources/Markdown/Parser/LazySplitLines.swift
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A lazy sequence of split lines that keeps track of initial indentation and
+ /// consecutive runs of empty lines.
+diff --git a/Sources/Markdown/Walker/Walkers/HTMLFormatter.swift b/Sources/Markdown/Walker/Walkers/HTMLFormatter.swift
+index ab047c9..d24d8d8 100644
+--- a/Sources/Markdown/Walker/Walkers/HTMLFormatter.swift
++++ b/Sources/Markdown/Walker/Walkers/HTMLFormatter.swift
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// Options given to the ``HTMLFormatter``.
+ public struct HTMLFormatterOptions: OptionSet {
+@@ -286,7 +286,7 @@ public struct HTMLFormatter: MarkupWalker {
+     }
+ 
+     public mutating func visitInlineAttributes(_ attributes: InlineAttributes) -> () {
+-        result += "<span data-attributes=\"\(attributes.attributes.replacingOccurrences(of: "\"", with: "\\\""))\""
++        result += "<span data-attributes=\"\(attributes.attributes.replacing("\"", with: "\\\""))\""
+ 
+         let wrappedAttributes = "{\(attributes.attributes)}"
+         if options.contains(.parseInlineAttributeClass),
+diff --git a/Sources/Markdown/Walker/Walkers/MarkupFormatter.swift b/Sources/Markdown/Walker/Walkers/MarkupFormatter.swift
+index 99f24ed..3679d5d 100644
+--- a/Sources/Markdown/Walker/Walkers/MarkupFormatter.swift
++++ b/Sources/Markdown/Walker/Walkers/MarkupFormatter.swift
+@@ -8,7 +8,7 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ fileprivate extension Markup {
+     /// The parental chain of elements from a root to this element.
+@@ -596,7 +596,7 @@ public struct MarkupFormatter: MarkupWalker {
+             return
+         }
+ 
+-        let words = string.components(separatedBy: CharacterSet(charactersIn: " \t"))[...]
++        let words = string.split(omittingEmptySubsequences: false, whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init)[...]
+ 
+         /// Hard line breaks in Markdown require two spaces before the newline; soft breaks require none.
+         let breakSuffix: String
+diff --git a/Sources/Markdown/Walker/Walkers/MarkupTreeDumper.swift b/Sources/Markdown/Walker/Walkers/MarkupTreeDumper.swift
+index 0b58874..2a51580 100644
+--- a/Sources/Markdown/Walker/Walkers/MarkupTreeDumper.swift
++++ b/Sources/Markdown/Walker/Walkers/MarkupTreeDumper.swift
+@@ -8,12 +8,12 @@
+  See https://swift.org/CONTRIBUTORS.txt for Swift project authors
+ */
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ fileprivate extension String {
+     /// A version of `self` with newline "\n" characters escaped as "\\n".
+     var newlineEscaped: String {
+-        return replacingOccurrences(of: "\n", with: "\\n")
++        return replacing("\n", with: "\\n")
+     }
+ }
+ 
+@@ -275,7 +275,7 @@ struct MarkupTreeDumper: MarkupWalker {
+         if tableCell.rowspan != 1 {
+             desc += " rowspan: \(tableCell.rowspan)"
+         }
+-        desc = desc.trimmingCharacters(in: .whitespaces)
++        desc = String(desc.drop(while: { $0 == " " || $0 == "\t" }).reversed().drop(while: { $0 == " " || $0 == "\t" }).reversed())
+         if !desc.isEmpty {
+             dump(tableCell, customDescription: desc)
+         } else {

@@ -33,7 +33,7 @@ let package = Package(
                 ),
             ],
             linkerSettings: [
-                .unsafeFlags(["-Xclang-linker", "-mexec-model=reactor"], .when(platforms: [.wasi])),
+                .unsafeFlags(["-Xclang-linker", "-mexec-model=reactor", "-Xlinker", "-z", "-Xlinker", "stack-size=8388608"], .when(platforms: [.wasi])),
             ]
         ),
         .testTarget(

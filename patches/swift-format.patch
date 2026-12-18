@@ -1,0 +1,469 @@
+diff --git a/Sources/SwiftFormat/API/Configuration+Dump.swift b/Sources/SwiftFormat/API/Configuration+Dump.swift
+index cd063b6..d284b3a 100644
+--- a/Sources/SwiftFormat/API/Configuration+Dump.swift
++++ b/Sources/SwiftFormat/API/Configuration+Dump.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ extension Configuration {
+   /// Return the configuration as a JSON string.
+diff --git a/Sources/SwiftFormat/API/Configuration.swift b/Sources/SwiftFormat/API/Configuration.swift
+index 4928368..576c590 100644
+--- a/Sources/SwiftFormat/API/Configuration.swift
++++ b/Sources/SwiftFormat/API/Configuration.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A version number that can be specified in the configuration file, which allows us to change the
+ /// format in the future if desired and still support older files.
+@@ -506,9 +506,9 @@ public struct Configuration: Codable, Equatable {
+     // source file being formatted). However, it will immediately have its basename removed in the
+     // loop below, and from then on serve as a directory path only.
+     var candidateDirectory = url.absoluteURL.standardized
+-    var isDirectory: ObjCBool = false
++    var isDirectory = false
+     if FileManager.default.fileExists(atPath: candidateDirectory.path, isDirectory: &isDirectory),
+-      isDirectory.boolValue
++      isDirectory
+     {
+       // If the path actually was a directory, append a fake basename so that the trimming code
+       // below doesn't have to deal with the first-time special case.
+diff --git a/Sources/SwiftFormat/API/Selection.swift b/Sources/SwiftFormat/API/Selection.swift
+index 7bbbb44..d0c7d46 100644
+--- a/Sources/SwiftFormat/API/Selection.swift
++++ b/Sources/SwiftFormat/API/Selection.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// The selection as given on the command line - an array of offets and lengths
+diff --git a/Sources/SwiftFormat/API/SwiftFormatError.swift b/Sources/SwiftFormat/API/SwiftFormatError.swift
+index 5dd2a6e..d7d619c 100644
+--- a/Sources/SwiftFormat/API/SwiftFormatError.swift
++++ b/Sources/SwiftFormat/API/SwiftFormatError.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// Errors that can be thrown by the `SwiftFormatter` and `SwiftLinter` APIs.
+diff --git a/Sources/SwiftFormat/API/SwiftFormatter.swift b/Sources/SwiftFormat/API/SwiftFormatter.swift
+index 6e06015..8ae67ce 100644
+--- a/Sources/SwiftFormat/API/SwiftFormatter.swift
++++ b/Sources/SwiftFormat/API/SwiftFormatter.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftDiagnostics
+ import SwiftOperators
+ import SwiftSyntax
+@@ -62,8 +62,8 @@ public final class SwiftFormatter {
+     guard FileManager.default.isReadableFile(atPath: url.path) else {
+       throw SwiftFormatError.fileNotReadable
+     }
+-    var isDir: ObjCBool = false
+-    if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir), isDir.boolValue {
++    var isDir = false
++    if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir), isDir {
+       throw SwiftFormatError.isDirectory
+     }
+ 
+diff --git a/Sources/SwiftFormat/API/SwiftLinter.swift b/Sources/SwiftFormat/API/SwiftLinter.swift
+index d70f306..0070c64 100644
+--- a/Sources/SwiftFormat/API/SwiftLinter.swift
++++ b/Sources/SwiftFormat/API/SwiftLinter.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftDiagnostics
+ import SwiftOperators
+ import SwiftSyntax
+@@ -59,8 +59,8 @@ public final class SwiftLinter {
+     guard FileManager.default.isReadableFile(atPath: url.path) else {
+       throw SwiftFormatError.fileNotReadable
+     }
+-    var isDir: ObjCBool = false
+-    if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir), isDir.boolValue {
++    var isDir = false
++    if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir), isDir {
+       throw SwiftFormatError.isDirectory
+     }
+ 
+diff --git a/Sources/SwiftFormat/Core/Context.swift b/Sources/SwiftFormat/Core/Context.swift
+index 6e85d17..3a9c876 100644
+--- a/Sources/SwiftFormat/Core/Context.swift
++++ b/Sources/SwiftFormat/Core/Context.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftOperators
+ import SwiftParser
+ import SwiftSyntax
+diff --git a/Sources/SwiftFormat/Core/Parsing.swift b/Sources/SwiftFormat/Core/Parsing.swift
+index 36a8ad9..2cffc91 100644
+--- a/Sources/SwiftFormat/Core/Parsing.swift
++++ b/Sources/SwiftFormat/Core/Parsing.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftDiagnostics
+ import SwiftOperators
+ @_spi(ExperimentalLanguageFeatures) import SwiftParser
+diff --git a/Sources/SwiftFormat/Core/Rule.swift b/Sources/SwiftFormat/Core/Rule.swift
+index 764aa45..8a9ff21 100644
+--- a/Sources/SwiftFormat/Core/Rule.swift
++++ b/Sources/SwiftFormat/Core/Rule.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// A Rule is a linting or formatting pass that executes in a given context.
+diff --git a/Sources/SwiftFormat/Core/RuleMask.swift b/Sources/SwiftFormat/Core/RuleMask.swift
+index 976d8ee..b976c37 100644
+--- a/Sources/SwiftFormat/Core/RuleMask.swift
++++ b/Sources/SwiftFormat/Core/RuleMask.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// This class takes the raw source text and scans through it searching for comments that instruct
+diff --git a/Sources/SwiftFormat/Core/SyntaxLintRule.swift b/Sources/SwiftFormat/Core/SyntaxLintRule.swift
+index 696cfcb..4c29d5d 100644
+--- a/Sources/SwiftFormat/Core/SyntaxLintRule.swift
++++ b/Sources/SwiftFormat/Core/SyntaxLintRule.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// A rule that lints a given file.
+diff --git a/Sources/SwiftFormat/PrettyPrint/Comment.swift b/Sources/SwiftFormat/PrettyPrint/Comment.swift
+index 16521aa..001fe7e 100644
+--- a/Sources/SwiftFormat/PrettyPrint/Comment.swift
++++ b/Sources/SwiftFormat/PrettyPrint/Comment.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ extension StringProtocol {
+diff --git a/Sources/SwiftFormat/PrettyPrint/PrettyPrint.swift b/Sources/SwiftFormat/PrettyPrint/PrettyPrint.swift
+index c10455f..d666347 100644
+--- a/Sources/SwiftFormat/PrettyPrint/PrettyPrint.swift
++++ b/Sources/SwiftFormat/PrettyPrint/PrettyPrint.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// PrettyPrinter takes a Syntax node and outputs a well-formatted, re-indented reproduction of the
+@@ -554,11 +554,10 @@ public class PrettyPrinter {
+       }
+       var text = String(source[start..<end])
+       // strip trailing whitespace so that the next formatting can add the right amount
+-      if let nonWhitespace = text.rangeOfCharacter(
+-        from: CharacterSet.whitespaces.inverted,
+-        options: .backwards
+-      ) {
+-        text = String(text[..<nonWhitespace.upperBound])
++      if let nonWhitespace = text.unicodeScalars.lastIndex(where: {
++        $0 != "\t" && $0.properties.generalCategory != .spaceSeparator
++      }) {
++        text = String(text.unicodeScalars[...nonWhitespace])
+       }
+ 
+       self.disabledPosition = nil
+diff --git a/Sources/SwiftFormat/PrettyPrint/PrettyPrintBuffer.swift b/Sources/SwiftFormat/PrettyPrint/PrettyPrintBuffer.swift
+index 9ea7262..1f4d5f7 100644
+--- a/Sources/SwiftFormat/PrettyPrint/PrettyPrintBuffer.swift
++++ b/Sources/SwiftFormat/PrettyPrint/PrettyPrintBuffer.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// Used by the PrettyPrint class to actually assemble the output string. This struct
+ /// tracks state specific to the output (line number, column, etc.) rather than the pretty
+diff --git a/Sources/SwiftFormat/PrettyPrint/TokenStreamCreator.swift b/Sources/SwiftFormat/PrettyPrint/TokenStreamCreator.swift
+index 8ad80da..cd83198 100644
+--- a/Sources/SwiftFormat/PrettyPrint/TokenStreamCreator.swift
++++ b/Sources/SwiftFormat/PrettyPrint/TokenStreamCreator.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftOperators
+ import SwiftSyntax
+ 
+diff --git a/Sources/SwiftFormat/PrettyPrint/Verbatim.swift b/Sources/SwiftFormat/PrettyPrint/Verbatim.swift
+index ddbc17b..29c5e06 100644
+--- a/Sources/SwiftFormat/PrettyPrint/Verbatim.swift
++++ b/Sources/SwiftFormat/PrettyPrint/Verbatim.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// Describes options for behavior when applying the indentation of the current context when
+ /// printing a verbatim token.
+@@ -72,7 +72,12 @@ struct Verbatim {
+     self.leadingWhitespaceCounts = originalLines.map {
+       max(numberOfLeadingSpaces(in: $0) - firstLineLeadingSpaceCount, 0)
+     }
+-    self.lines = originalLines.map { $0.trimmingCharacters(in: CharacterSet(charactersIn: " ")) }
++    self.lines = originalLines.map { line in
++      var scalars = Substring(line).unicodeScalars
++      while scalars.first == " " { scalars.removeFirst() }
++      while scalars.last == " " { scalars.removeLast() }
++      return String(scalars)
++    }
+   }
+ 
+   /// Returns the length that the pretty printer should use when determining layout for this
+diff --git a/Sources/SwiftFormat/Rules/AlwaysUseLiteralForEmptyCollectionInit.swift b/Sources/SwiftFormat/Rules/AlwaysUseLiteralForEmptyCollectionInit.swift
+index 124ad63..0026842 100644
+--- a/Sources/SwiftFormat/Rules/AlwaysUseLiteralForEmptyCollectionInit.swift
++++ b/Sources/SwiftFormat/Rules/AlwaysUseLiteralForEmptyCollectionInit.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftParser
+ import SwiftSyntax
+ 
+diff --git a/Sources/SwiftFormat/Rules/BeginDocumentationCommentWithOneLineSummary.swift b/Sources/SwiftFormat/Rules/BeginDocumentationCommentWithOneLineSummary.swift
+index 09fdb92..f9858b7 100644
+--- a/Sources/SwiftFormat/Rules/BeginDocumentationCommentWithOneLineSummary.swift
++++ b/Sources/SwiftFormat/Rules/BeginDocumentationCommentWithOneLineSummary.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import Markdown
+ import SwiftSyntax
+ 
+diff --git a/Sources/SwiftFormat/Rules/NoLabelsInCasePatterns.swift b/Sources/SwiftFormat/Rules/NoLabelsInCasePatterns.swift
+index aba7cdf..b875202 100644
+--- a/Sources/SwiftFormat/Rules/NoLabelsInCasePatterns.swift
++++ b/Sources/SwiftFormat/Rules/NoLabelsInCasePatterns.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// Redundant labels are forbidden in case patterns.
+diff --git a/Sources/SwiftFormat/Rules/NoPlaygroundLiterals.swift b/Sources/SwiftFormat/Rules/NoPlaygroundLiterals.swift
+index e9d5d65..1f593a1 100644
+--- a/Sources/SwiftFormat/Rules/NoPlaygroundLiterals.swift
++++ b/Sources/SwiftFormat/Rules/NoPlaygroundLiterals.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// The playground literals (`#colorLiteral`, `#fileLiteral`, and `#imageLiteral`) are forbidden.
+diff --git a/Sources/SwiftFormat/Rules/UseSynthesizedInitializer.swift b/Sources/SwiftFormat/Rules/UseSynthesizedInitializer.swift
+index e008105..83cd3a9 100644
+--- a/Sources/SwiftFormat/Rules/UseSynthesizedInitializer.swift
++++ b/Sources/SwiftFormat/Rules/UseSynthesizedInitializer.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// When possible, the synthesized `struct` initializer should be used.
+diff --git a/Sources/SwiftFormat/Rules/UseTripleSlashForDocumentationComments.swift b/Sources/SwiftFormat/Rules/UseTripleSlashForDocumentationComments.swift
+index 319c478..57feb2b 100644
+--- a/Sources/SwiftFormat/Rules/UseTripleSlashForDocumentationComments.swift
++++ b/Sources/SwiftFormat/Rules/UseTripleSlashForDocumentationComments.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import SwiftSyntax
+ 
+ /// Documentation comments must use the `///` form.
+diff --git a/Sources/SwiftFormat/Rules/ValidateDocumentationComments.swift b/Sources/SwiftFormat/Rules/ValidateDocumentationComments.swift
+index 05495d2..683a9ab 100644
+--- a/Sources/SwiftFormat/Rules/ValidateDocumentationComments.swift
++++ b/Sources/SwiftFormat/Rules/ValidateDocumentationComments.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ import Markdown
+ import SwiftSyntax
+ 
+diff --git a/Sources/SwiftFormat/Utilities/FileIterator.swift b/Sources/SwiftFormat/Utilities/FileIterator.swift
+index 265d02e..5ff21a2 100644
+--- a/Sources/SwiftFormat/Utilities/FileIterator.swift
++++ b/Sources/SwiftFormat/Utilities/FileIterator.swift
+@@ -10,7 +10,9 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
++
++#if !os(WASI)
+ 
+ #if os(Windows)
+ import WinSDK
+@@ -241,3 +243,5 @@ private func fileAndType(at url: URL, followSymlinks: Bool) -> (URL, FileAttribu
+   }
+   return (url, fileType)
+ }
++
++#endif
+diff --git a/Sources/SwiftFormat/Utilities/FoundationShims.swift b/Sources/SwiftFormat/Utilities/FoundationShims.swift
+new file mode 100644
+index 0000000..a31d64c
+--- /dev/null
++++ b/Sources/SwiftFormat/Utilities/FoundationShims.swift
+@@ -0,0 +1,40 @@
++import FoundationEssentials
++
++/// The few `CharacterSet` members swift-format needs, so it builds without the full Foundation.
++struct CharacterSet {
++  let contains: (Unicode.Scalar) -> Bool
++
++  static let whitespaces = CharacterSet { $0 == "\t" || $0.properties.generalCategory == .spaceSeparator }
++  static let newlines = CharacterSet {
++    ($0.value >= 0x0A && $0.value <= 0x0D) || $0.value == 0x85 || $0.value == 0x2028 || $0.value == 0x2029
++  }
++  static let whitespacesAndNewlines = CharacterSet { whitespaces.contains($0) || newlines.contains($0) }
++}
++
++extension StringProtocol {
++  func trimmingCharacters(in set: CharacterSet) -> String {
++    var scalars = Substring(self).unicodeScalars
++    while let first = scalars.first, set.contains(first) { scalars.removeFirst() }
++    while let last = scalars.last, set.contains(last) { scalars.removeLast() }
++    return String(scalars)
++  }
++
++  func components(separatedBy set: CharacterSet) -> [String] {
++    var parts: [String] = []
++    var current = String.UnicodeScalarView()
++    for scalar in unicodeScalars {
++      if set.contains(scalar) {
++        parts.append(String(current))
++        current = String.UnicodeScalarView()
++      } else {
++        current.append(scalar)
++      }
++    }
++    parts.append(String(current))
++    return parts
++  }
++
++  func range(of target: String) -> Range<String.Index>? {
++    String(self).firstRange(of: target)
++  }
++}
+diff --git a/Sources/SwiftFormat/Utilities/GitIgnorePattern.swift b/Sources/SwiftFormat/Utilities/GitIgnorePattern.swift
+index 043517d..3d4b9b4 100644
+--- a/Sources/SwiftFormat/Utilities/GitIgnorePattern.swift
++++ b/Sources/SwiftFormat/Utilities/GitIgnorePattern.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// A pattern matcher that follows gitignore-style pattern matching rules.
+ ///
+diff --git a/Sources/SwiftFormat/Utilities/IgnoreManager.swift b/Sources/SwiftFormat/Utilities/IgnoreManager.swift
+index 272d3ad..b19c2f8 100644
+--- a/Sources/SwiftFormat/Utilities/IgnoreManager.swift
++++ b/Sources/SwiftFormat/Utilities/IgnoreManager.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ /// Manages `.swift-format-ignore` files for excluding files from formatting and linting.
+ ///
+diff --git a/Sources/SwiftFormat/Utilities/URL+isRoot.swift b/Sources/SwiftFormat/Utilities/URL+isRoot.swift
+index 6a85228..4752e53 100644
+--- a/Sources/SwiftFormat/Utilities/URL+isRoot.swift
++++ b/Sources/SwiftFormat/Utilities/URL+isRoot.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-import Foundation
++import FoundationEssentials
+ 
+ #if os(Windows)
+ import WinSDK

@@ -1,21 +1,23 @@
-import Foundation
+import FoundationEssentials
 
 /// The static facts dprint asks the plugin for.
 public enum PluginInfo {
     public static let version = "1.0.0"
 
-    public static var json: [String: Any] {
+    public static var json: [String: JSONValue] {
         [
-            "name": "dprint-plugin-swift",
-            "version": version,
-            "configKey": "swift",
-            "helpUrl": "https://github.com/mridang/dprint-swift",
-            "configSchemaUrl": "",
-            "supportsRangeFormatting": false,
+            "name": .string("dprint-plugin-swift"),
+            "version": .string(version),
+            "configKey": .string("swift"),
+            "helpUrl": .string("https://github.com/mridang/dprint-swift"),
+            "configSchemaUrl": .string(""),
+            "supportsRangeFormatting": .bool(false),
         ]
     }
 
-    public static var fileMatching: [String: Any] { ["fileExtensions": ["swift"], "fileNames": [String]()] }
+    public static var fileMatching: [String: JSONValue] {
+        ["fileExtensions": .array([.string("swift")]), "fileNames": .array([])]
+    }
 
     public static let licenseText = "Apache License 2.0. Includes swift-format and swift-syntax."
 }
