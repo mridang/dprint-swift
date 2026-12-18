@@ -4,14 +4,14 @@ import Testing
 
 struct PluginInfoTests {
     @Test func claimsSwiftFiles() {
-        #expect(PluginInfo.fileMatching["fileExtensions"] as? [String] == ["swift"])
+        #expect(PluginInfo.fileMatching["fileExtensions"] == .array([.string("swift")]))
     }
 
     @Test func usesTheSwiftConfigKey() {
-        #expect(PluginInfo.json["configKey"] as? String == "swift")
+        #expect(PluginInfo.json["configKey"] == .string("swift"))
     }
 
     @Test func doesNotClaimRangeFormatting() {
-        #expect(PluginInfo.json["supportsRangeFormatting"] as? Bool == false)
+        #expect(PluginInfo.json["supportsRangeFormatting"] == .bool(false))
     }
 }

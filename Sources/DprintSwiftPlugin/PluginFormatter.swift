@@ -1,4 +1,4 @@
-import Foundation
+import FoundationEssentials
 import SwiftFormat
 
 /// The outcome of a dprint format request.
