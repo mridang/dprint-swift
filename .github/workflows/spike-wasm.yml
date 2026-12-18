@@ -1,0 +1,70 @@
+name: Spike Wasm Build
+
+on:
+  push:
+    branches: ["spike/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  wasm:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Runner Common Setup
+        uses: mridang/action-runner-common@v1
+
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Swift
+        uses: swift-actions/setup-swift@v3
+        with:
+          swift-version: "6.4"
+          skip-verify-signature: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Build
+        run: make build
+
+      - name: Size
+        run: |
+          ls -l build/swift.wasm
+          echo "wasm size: $(du -h build/swift.wasm | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+          echo "icu strings: $(strings -n 8 build/swift.wasm | grep -c icudt || true)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test
+        run: |
+          cat > /tmp/smoke.mjs <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { WASI } from 'node:wasi';
+          const wasi = new WASI({ version: 'preview1' });
+          const mod = await WebAssembly.compile(readFileSync('build/swift.wasm'));
+          const inst = await WebAssembly.instantiate(mod, wasi.getImportObject());
+          wasi.initialize(inst);
+          const e = inst.exports;
+          const enc = new TextEncoder();
+          const dec = new TextDecoder();
+          const send = (s) => { const b = enc.encode(s); const p = e.clear_shared_bytes(b.length); new Uint8Array(e.memory.buffer, p, b.length).set(b); };
+          const recv = (n) => dec.decode(new Uint8Array(e.memory.buffer, e.get_shared_bytes_ptr(), n));
+          send('{"global":{"lineWidth":80},"plugin":{}}');
+          e.register_config(1);
+          console.log('diagnostics', recv(e.get_config_diagnostics(1)));
+          send('func  foo( a:Int )->Int{ return a }\n');
+          const r = e.format(1);
+          const out = recv(e.get_formatted_text());
+          console.log('result', r, JSON.stringify(out));
+          if (r !== 1 || out !== 'func foo(a: Int) -> Int { return a }\n') process.exit(1);
+          JS
+          node --no-warnings /tmp/smoke.mjs
+
+      - name: Upload Wasm
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/swift.wasm
+          archive: false
+          if-no-files-found: error
