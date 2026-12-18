@@ -32,12 +32,13 @@ patch-deps:
 		fi; \
 	done
 
-# Builds build/swift.wasm with the Swift Wasm SDK.
+# Builds build/swift.wasm with the Swift Wasm SDK and shrinks it with binaryen.
 build: patch-deps
 	swift sdk list | grep -qx "$(WASM_SDK_ID)" || swift sdk install \
 		"https://download.swift.org/swift-$(WASM_SDK_VERSION)-release/wasm-sdk/swift-$(WASM_SDK_VERSION)-RELEASE/swift-$(WASM_SDK_VERSION)-RELEASE_wasm.artifactbundle.tar.gz" \
 		--checksum $(WASM_SDK_CHECKSUM)
 	swift build -c release --product dprint-plugin-swift --swift-sdk $(WASM_SDK_ID) \
-		-Xswiftc -static-stdlib -Xlinker --strip-all
+		-Xswiftc -static-stdlib -Xswiftc -Osize -Xlinker --strip-all
 	mkdir -p build
-	cp .build/release/dprint-plugin-swift.wasm build/swift.wasm
+	npx --yes -p binaryen wasm-opt -all -Oz --strip-debug --strip-dwarf --strip-producers \
+		.build/release/dprint-plugin-swift.wasm -o build/swift.wasm
