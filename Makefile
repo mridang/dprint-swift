@@ -44,3 +44,7 @@ build: patch-deps
 	.build/binaryen/node_modules/binaryen/bin/wasm-opt --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
 		--enable-mutable-globals --enable-multivalue --enable-reference-types -Oz --strip-debug --strip-dwarf --strip-producers \
 		.build/release/dprint-plugin-swift.wasm -o build/swift.wasm
+	@version=$$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' Sources/DprintSwiftPlugin/PluginInfo.swift); \
+	checksum=$$(shasum -a 256 build/swift.wasm | cut -d " " -f 1); \
+	printf '{"schemaVersion":1,"url":"https://github.com/mridang/dprint-swift/releases/download/v%s/swift.wasm","version":"%s","checksum":"%s"}\n' "$$version" "$$version" "$$checksum" > build/latest.json
+	cp schema.json build/schema.json

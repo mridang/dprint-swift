@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "dprint-plugin-swift configuration",
+  "type": "object",
+  "properties": {
+    "locked": {
+      "type": "boolean"
+    },
+    "associations": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "lineLength": {
+      "type": "integer",
+      "description": "The maximum line length. Defaults to the dprint lineWidth."
+    },
+    "indentation": {
+      "type": "object",
+      "description": "Either {\"spaces\": n} or {\"tabs\": n}. Defaults to the dprint indentWidth and useTabs.",
+      "properties": {
+        "spaces": {
+          "type": "integer"
+        },
+        "tabs": {
+          "type": "integer"
+        }
+      }
+    },
+    "tabWidth": {
+      "type": "integer",
+      "description": "The width of a tab when measuring line length."
+    },
+    "maximumBlankLines": {
+      "type": "integer",
+      "description": "The maximum number of consecutive blank lines."
+    },
+    "respectsExistingLineBreaks": {
+      "type": "boolean",
+      "description": "Keep existing line breaks where they are valid."
+    },
+    "lineBreakBeforeEachArgument": {
+      "type": "boolean",
+      "description": "Break before each argument when a call does not fit on one line."
+    },
+    "lineBreakBeforeEachGenericRequirement": {
+      "type": "boolean",
+      "description": "Break before each generic requirement when a clause does not fit on one line."
+    },
+    "lineBreakBetweenDeclarationAttributes": {
+      "type": "boolean",
+      "description": "Break between declaration attributes."
+    },
+    "lineBreakBeforeControlFlowKeywords": {
+      "type": "boolean",
+      "description": "Put else and catch on a new line."
+    },
+    "lineBreakAroundMultilineExpressionChainComponents": {
+      "type": "boolean",
+      "description": "Break around the parts of a multiline expression chain."
+    },
+    "indentConditionalCompilationBlocks": {
+      "type": "boolean",
+      "description": "Indent the contents of #if blocks."
+    },
+    "indentSwitchCaseLabels": {
+      "type": "boolean",
+      "description": "Indent case labels inside a switch."
+    },
+    "spacesAroundRangeFormationOperators": {
+      "type": "boolean",
+      "description": "Put spaces around ... and ..<."
+    },
+    "prioritizeKeepingFunctionOutputTogether": {
+      "type": "boolean",
+      "description": "Keep a function return type together with its closing parenthesis."
+    },
+    "multiElementCollectionTrailingCommas": {
+      "type": "boolean",
+      "description": "Add trailing commas to multi-element collections that span lines."
+    },
+    "fileScopedDeclarationPrivacy": {
+      "type": "object",
+      "description": "The access level used for file-scoped declarations.",
+      "properties": {
+        "accessLevel": {
+          "enum": [
+            "private",
+            "fileprivate"
+          ]
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "description": "Turns individual swift-format rules on or off, by rule name.",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  }
+}
