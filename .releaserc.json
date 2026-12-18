@@ -22,6 +22,9 @@
         "assets": [
           {
             "path": "build/*.wasm"
+          },
+          {
+            "path": "build/*.json"
           }
         ]
       }
