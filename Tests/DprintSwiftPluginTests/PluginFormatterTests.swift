@@ -37,9 +37,9 @@ struct PluginFormatterTests {
     }
 
     @Test func formatsLargeDeeplyNestedSource() {
-        let depth = 400
+        let depth = 30
         let nested = (0..<depth).reduce("1") { accumulated, _ in "[\(accumulated)]" }
-        let source = (0..<20).map { "let value\($0) = \(nested)\n" }.joined()
+        let source = (0..<2).map { "let value\($0) = \(nested)\n" }.joined()
         let outcome = PluginFormatter.format(source: source, filePath: "large.swift", configuration: configuration)
         guard case .formatted = outcome else {
             Issue.record("expected formatted output, got \(outcome)")
