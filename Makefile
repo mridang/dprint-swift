@@ -40,5 +40,6 @@ build: patch-deps
 	swift build -c release --product dprint-plugin-swift --swift-sdk $(WASM_SDK_ID) \
 		-Xswiftc -static-stdlib -Xswiftc -Osize -Xlinker --strip-all
 	mkdir -p build
-	npx --yes -p binaryen wasm-opt -all -Oz --strip-debug --strip-dwarf --strip-producers \
+	npm install --no-save --no-package-lock --prefix .build/binaryen binaryen
+	.build/binaryen/node_modules/binaryen/bin/wasm-opt -all -Oz --strip-debug --strip-dwarf --strip-producers \
 		.build/release/dprint-plugin-swift.wasm -o build/swift.wasm
