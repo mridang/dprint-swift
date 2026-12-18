@@ -64,4 +64,4 @@ jobs:
       - name: Check for breaking changes
         uses: mridang/action-breaking-changes@v1
         with:
-          path: ${{ matrix.package }}.doccarchive/data
+          path: data
