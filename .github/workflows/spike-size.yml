@@ -1,0 +1,126 @@
+name: Spike Wasm Size
+
+on:
+  push:
+    branches: ["spike/wasm-size-**"]
+
+permissions:
+  contents: read
+
+jobs:
+  size:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: baseline
+            flags: ""
+          - variant: osize
+            flags: "-Xswiftc -Osize"
+          - variant: osize-noreflect
+            flags: "-Xswiftc -Osize -Xswiftc -Xfrontend -Xswiftc -disable-reflection-metadata"
+    steps:
+      - name: Runner Common Setup
+        uses: mridang/action-runner-common@v1
+
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Swift
+        uses: swift-actions/setup-swift@v3
+        with:
+          swift-version: "6.4"
+          skip-verify-signature: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Build unstripped
+        run: |
+          make patch-deps
+          swift sdk install "https://download.swift.org/swift-6.4.4-release/wasm-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_wasm.artifactbundle.tar.gz" --checksum 01e9c7af493f398d545050d5279901fff0fd9f3d0bd2fb345fd5ea862063a734
+          swift build -c release --product dprint-plugin-swift --swift-sdk swift-6.4.4-RELEASE_wasm -Xswiftc -static-stdlib ${{ matrix.flags }}
+          cp .build/release/dprint-plugin-swift.wasm /tmp/unstripped.wasm
+
+      - name: Report sizes
+        run: |
+          npm install --prefix /tmp/bin binaryen
+          WO=/tmp/bin/node_modules/binaryen/bin/wasm-opt
+          $WO -all --strip-debug --strip-dwarf --strip-producers /tmp/unstripped.wasm -o /tmp/stripped.wasm
+          $WO -all -Oz --strip-debug --strip-dwarf --strip-producers /tmp/unstripped.wasm -o /tmp/oz.wasm
+          {
+            echo "### ${{ matrix.variant }}"
+            echo "unstripped: $(stat -c %s /tmp/unstripped.wasm)"
+            echo "stripped: $(stat -c %s /tmp/stripped.wasm)"
+            echo "stripped + wasm-opt -Oz: $(stat -c %s /tmp/oz.wasm)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Breakdown by module
+        run: |
+          cat > /tmp/breakdown.py <<'PY'
+          import re, sys
+          d = open('/tmp/unstripped.wasm', 'rb').read()
+          def leb(i):
+              r = s = 0
+              while True:
+                  b = d[i]; i += 1; r |= (b & 0x7f) << s; s += 7
+                  if not b & 0x80: return r, i
+          i = 8
+          imports = 0
+          bodies = []
+          names = {}
+          sections = {}
+          while i < len(d):
+              sid = d[i]; i += 1; size, i = leb(i); st = i
+              sections[sid] = sections.get(sid, 0) + size
+              if sid == 2:
+                  n, j = leb(i)
+                  for _ in range(n):
+                      l, j = leb(j); j += l; l, j = leb(j); j += l
+                      kind = d[j]; j += 1
+                      if kind == 0:
+                          imports += 1; _, j = leb(j)
+                      elif kind == 1: j += 1; f = d[j]; j += 1; _, j = leb(j); (_, j) = leb(j) if f & 1 else (0, j)
+                      elif kind == 2: f = d[j]; j += 1; _, j = leb(j); (_, j) = leb(j) if f & 1 else (0, j)
+                      elif kind == 3: j += 2
+              elif sid == 10:
+                  n, j = leb(i)
+                  for _ in range(n):
+                      l, j = leb(j); bodies.append(l); j += l
+              elif sid == 0:
+                  l, j = leb(i)
+                  if d[j:j + l] == b'name':
+                      j += l
+                      while j < st + size:
+                          sub = d[j]; j += 1; sl, j = leb(j); end = j + sl
+                          if sub == 1:
+                              n, k = leb(j)
+                              for _ in range(n):
+                                  idx, k = leb(k); nl, k = leb(k)
+                                  names[idx] = d[k:k + nl].decode('utf8', 'replace'); k += nl
+                          j = end
+              i = st + size
+          def module(name):
+              m = re.match(r'\$s(\d+)([A-Za-z_0-9]+)', name)
+              if m:
+                  ln = int(m.group(1)); return m.group(2)[:ln]
+              if name.startswith(('$ss', '$sS', '$sSS')): return 'Swift stdlib'
+              if name.startswith('$s') or name.startswith('$S'): return 'swift (other)'
+              if name.startswith(('_ZN', '_Z')): return 'c++ (ICU/runtime)'
+              return 'c/other'
+          total = {}
+          for k, size in enumerate(bodies):
+              nm = names.get(imports + k, '?')
+              m = module(nm); total[m] = total.get(m, 0) + size
+          code = sum(bodies)
+          out = ['code bytes: %d  data bytes: %d  (section sizes: %s)' % (code, sections.get(11, 0), {k: v for k, v in sections.items() if k in (10, 11)})]
+          for m, s in sorted(total.items(), key=lambda x: -x[1])[:15]:
+              out.append('%-28s %9d  %4.1f%%' % (m, s, 100.0 * s / code))
+          print('\n'.join(out))
+          open('/tmp/breakdown.txt', 'w').write('\n'.join(out))
+          PY
+          python3 /tmp/breakdown.py
+          { echo '```'; cat /tmp/breakdown.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
