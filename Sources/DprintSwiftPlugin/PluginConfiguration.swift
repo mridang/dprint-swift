@@ -16,7 +16,7 @@ public struct PluginConfiguration {
         if case .int(let width)? = global["lineWidth"] {
             json["lineLength"] = .int(width)
         }
-        if global["useTabs"] == .bool(true) {
+        if case .bool(true)? = global["useTabs"] {
             json["indentation"] = .object(["tabs": .int(1)])
         } else if case .int(let width)? = global["indentWidth"] {
             json["indentation"] = .object(["spaces": .int(width)])
