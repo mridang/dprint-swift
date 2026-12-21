@@ -5,7 +5,6 @@ public enum JSONValue: Codable, Equatable, Sendable {
     case null
     case bool(Bool)
     case int(Int)
-    case double(Double)
     case string(String)
     case array([JSONValue])
     case object([String: JSONValue])
@@ -18,8 +17,6 @@ public enum JSONValue: Codable, Equatable, Sendable {
             self = .bool(value)
         } else if let value = try? container.decode(Int.self) {
             self = .int(value)
-        } else if let value = try? container.decode(Double.self) {
-            self = .double(value)
         } else if let value = try? container.decode(String.self) {
             self = .string(value)
         } else if let value = try? container.decode([JSONValue].self) {
@@ -35,7 +32,6 @@ public enum JSONValue: Codable, Equatable, Sendable {
         case .null: try container.encodeNil()
         case .bool(let value): try container.encode(value)
         case .int(let value): try container.encode(value)
-        case .double(let value): try container.encode(value)
         case .string(let value): try container.encode(value)
         case .array(let value): try container.encode(value)
         case .object(let value): try container.encode(value)
@@ -43,7 +39,7 @@ public enum JSONValue: Codable, Equatable, Sendable {
     }
 
     /// Parses a JSON object, returning an empty object when the bytes are not one.
-    public static func parseObject(_ bytes: [UInt8]) -> [String: JSONValue] {
+    static func parseObject(_ bytes: [UInt8]) -> [String: JSONValue] {
         (try? JSONDecoder().decode([String: JSONValue].self, from: Data(bytes))) ?? [:]
     }
 

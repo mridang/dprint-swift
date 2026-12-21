@@ -6,7 +6,7 @@ public struct PluginConfiguration {
     public var swiftFormat: Configuration
     public var resolved: [String: JSONValue]
     public var diagnostics: [[String: String]]
-    public var global: [String: JSONValue]
+    public var global: [String: String]
     public var plugin: [String: JSONValue]
 
     /// Maps dprint's global settings and the `swift` plugin section onto a swift-format configuration.
@@ -35,13 +35,13 @@ public struct PluginConfiguration {
         self.swiftFormat = configuration
         self.resolved = json
         self.diagnostics = diagnostics
-        self.global = global
+        self.global = global.compactMapValues { if case .string(let text) = $0 { return text } else { return nil } }
         self.plugin = plugin
     }
 
     /// Returns this configuration with the per-file override settings applied on top.
-    public func overriding(_ overrides: [String: JSONValue]) -> PluginConfiguration {
+    public func applying(_ overrides: [String: JSONValue]) -> PluginConfiguration {
         guard !overrides.isEmpty else { return self }
-        return PluginConfiguration(global: global, plugin: plugin.merging(overrides) { $1 })
+        return PluginConfiguration(global: global.mapValues { JSONValue.string($0) }, plugin: plugin.merging(overrides) { $1 })
     }
 }
