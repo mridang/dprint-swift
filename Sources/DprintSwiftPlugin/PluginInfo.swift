@@ -4,15 +4,15 @@ import FoundationEssentials
 public enum PluginInfo {
     public static let version = "1.1.0"
 
-    public static var json: [String: JSONValue] {
-        [
+    public static var json: JSONValue {
+        .object([
             "name": .string("dprint-plugin-swift"),
             "version": .string(version),
             "configKey": .string("swift"),
             "helpUrl": .string("https://github.com/mridang/dprint-swift"),
             "configSchemaUrl": .string("https://github.com/mridang/dprint-swift/releases/latest/download/schema.json"),
             "supportsRangeFormatting": .bool(false),
-        ]
+        ])
     }
 
     public static var fileMatching: [String: JSONValue] {

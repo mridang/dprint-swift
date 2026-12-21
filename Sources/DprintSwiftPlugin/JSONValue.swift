@@ -43,15 +43,15 @@ public enum JSONValue: Codable, Equatable, Sendable {
     }
 
     /// Parses a JSON object, returning an empty object when the bytes are not one.
-    public static func parseObject(_ bytes: [UInt8]) -> [String: JSONValue] {
+    public static func parseJSONObject(_ bytes: [UInt8]) -> [String: JSONValue] {
         (try? JSONDecoder().decode([String: JSONValue].self, from: Data(bytes))) ?? [:]
     }
 
     /// Serializes the value with sorted keys, or `null` when it cannot be encoded.
-    public var serialized: String {
+    public var serialized: String? {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-        guard let data = try? encoder.encode(self) else { return "null" }
-        return String(bytes: data, encoding: .utf8) ?? "null"
+        guard let data = try? encoder.encode(self) else { return nil }
+        return String(bytes: data, encoding: .utf8)
     }
 }

@@ -11,7 +11,7 @@ public struct PluginConfiguration {
 
     /// Maps dprint's global settings and the `swift` plugin section onto a swift-format configuration.
     /// Plugin keys use swift-format's own names and win over the global settings.
-    public init(global: [String: JSONValue], plugin: [String: JSONValue]) {
+    public init(global: [String: JSONValue], plugin: [String: JSONValue], strict: Bool) {
         var json: [String: JSONValue] = ["version": .int(1)]
         if case .int(let width)? = global["lineWidth"] {
             json["lineLength"] = .int(width)
@@ -40,8 +40,9 @@ public struct PluginConfiguration {
     }
 
     /// Returns this configuration with the per-file override settings applied on top.
-    public func overriding(_ overrides: [String: JSONValue]) -> PluginConfiguration {
+    public func overriding(_ overrides: [String: Int]) -> PluginConfiguration {
         guard !overrides.isEmpty else { return self }
-        return PluginConfiguration(global: global, plugin: plugin.merging(overrides) { $1 })
+        let overrides = overrides.mapValues { JSONValue.int($0) }
+        return PluginConfiguration(global: global, plugin: plugin.merging(overrides) { $1 }, strict: false)
     }
 }

@@ -10,13 +10,13 @@ public enum FormatOutcome: Equatable {
 
 /// Formats Swift source with swift-format.
 public enum PluginFormatter {
-    public static func format(source: String, filePath: String, configuration: PluginConfiguration) -> FormatOutcome {
+    public static func format(source: String, configuration: PluginConfiguration) -> FormatOutcome {
         var output = ""
         var syntaxErrors: [String] = []
         do {
             try SwiftFormatter(configuration: configuration.swiftFormat).format(
                 source: source,
-                assumingFileURL: URL(fileURLWithPath: filePath),
+                assumingFileURL: URL(fileURLWithPath: "input.swift"),
                 selection: .infinite,
                 to: &output,
                 parsingDiagnosticHandler: { diagnostic, location in
