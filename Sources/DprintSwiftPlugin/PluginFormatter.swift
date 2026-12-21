@@ -2,7 +2,7 @@ import FoundationEssentials
 import SwiftFormat
 
 /// The outcome of a dprint format request.
-public enum FormatOutcome: Equatable {
+public enum FormatOutcome {
     case unchanged
     case formatted(String)
     case failed(String)

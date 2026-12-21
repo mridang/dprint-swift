@@ -1,7 +1,7 @@
 import FoundationEssentials
 
 /// A JSON value. It stands in for `JSONSerialization`, which needs the full Foundation and its ICU data.
-public enum JSONValue: Codable, Equatable, Sendable {
+public enum JSONValue: Codable, Sendable {
     case null
     case bool(Bool)
     case int(Int)
@@ -43,7 +43,7 @@ public enum JSONValue: Codable, Equatable, Sendable {
     }
 
     /// Parses a JSON object, returning an empty object when the bytes are not one.
-    public static func parseObject(_ bytes: [UInt8]) -> [String: JSONValue] {
+    static func parseObject(_ bytes: [UInt8]) -> [String: JSONValue] {
         (try? JSONDecoder().decode([String: JSONValue].self, from: Data(bytes))) ?? [:]
     }
 
