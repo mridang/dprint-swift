@@ -1,6 +1,6 @@
 import FoundationEssentials
 
-/// A JSON value. It stands in for `JSONSerialization`, which needs the full Foundation and its ICU data.
+/// A JSON document node. It replaces `JSONSerialization`, which needs the full Foundation and its ICU data.
 public enum JSONValue: Codable, Equatable, Sendable {
     case null
     case bool(Bool)

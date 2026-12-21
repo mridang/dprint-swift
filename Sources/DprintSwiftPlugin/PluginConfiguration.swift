@@ -11,7 +11,7 @@ public struct PluginConfiguration {
 
     /// Maps dprint's global settings and the `swift` plugin section onto a swift-format configuration.
     /// Plugin keys use swift-format's own names and win over the global settings.
-    public init(global: [String: JSONValue], plugin: [String: JSONValue]) {
+    public init(global: [String: JSONValue], plugin: [String: JSONValue], strict: Bool = false) {
         var json: [String: JSONValue] = ["version": .int(1)]
         if case .int(let width)? = global["lineWidth"] {
             json["lineLength"] = .int(width)

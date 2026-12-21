@@ -15,6 +15,8 @@ public enum PluginInfo {
         ]
     }
 
+    public static let name = "dprint-plugin-swift"
+
     public static var fileMatching: [String: JSONValue] {
         ["fileExtensions": .array([.string("swift")]), "fileNames": .array([])]
     }
