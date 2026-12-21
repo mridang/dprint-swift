@@ -5,7 +5,6 @@ import SwiftFormat
 public struct PluginConfiguration {
     public var swiftFormat: Configuration
     public var resolved: [String: JSONValue]
-    public var diagnostics: [[String: String]]
     public var global: [String: JSONValue]
     public var plugin: [String: JSONValue]
 
@@ -24,24 +23,16 @@ public struct PluginConfiguration {
         for (key, value) in plugin {
             json[key] = value
         }
-        var diagnostics: [[String: String]] = []
         var configuration = Configuration()
         do {
             let data = try JSONEncoder().encode(json)
             configuration = try Configuration(data: data)
         } catch {
-            diagnostics.append(["propertyName": "", "message": "\(error)"])
+            _ = error
         }
         self.swiftFormat = configuration
         self.resolved = json
-        self.diagnostics = diagnostics
         self.global = global
         self.plugin = plugin
-    }
-
-    /// Returns this configuration with the per-file override settings applied on top.
-    public func overriding(_ overrides: [String: JSONValue]) -> PluginConfiguration {
-        guard !overrides.isEmpty else { return self }
-        return PluginConfiguration(global: global, plugin: plugin.merging(overrides) { $1 })
     }
 }

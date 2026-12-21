@@ -2,21 +2,15 @@ import FoundationEssentials
 
 /// The static facts dprint asks the plugin for.
 public enum PluginInfo {
-    public static let version = "1.1.0"
-
     public static var json: [String: JSONValue] {
         [
             "name": .string("dprint-plugin-swift"),
-            "version": .string(version),
+            "version": .string("1.1.0"),
             "configKey": .string("swift"),
             "helpUrl": .string("https://github.com/mridang/dprint-swift"),
             "configSchemaUrl": .string("https://github.com/mridang/dprint-swift/releases/latest/download/schema.json"),
             "supportsRangeFormatting": .bool(false),
         ]
-    }
-
-    public static var fileMatching: [String: JSONValue] {
-        ["fileExtensions": .array([.string("swift")]), "fileNames": .array([])]
     }
 
     public static let licenseText = #"""
