@@ -27,7 +27,7 @@ public actor S2NewActor {
 }
 
 /// New operator declaration.
-public infix operator **
+infix operator **
 
 /// New operator.
 public func ** (a: Int, b: Int) -> Int { a }
