@@ -1,14 +1,14 @@
 /// Function that stops being public.
-public func toPackage() {}
+package func toPackage() {}
 
 /// Actor that becomes a class.
-public actor ActorToClass {
+public class ActorToClass {
     /// Creates it.
     public init() {}
 }
 
 /// Struct that loses Sendable.
-public struct SendableRemoved: Sendable {
+public struct SendableRemoved {
     /// Creates it.
     public init() {}
 }
@@ -26,7 +26,7 @@ public enum OtherError: Error {
 }
 
 /// Function whose typed throws changes.
-public func typedThrows() throws(MyError) {}
+public func typedThrows() throws(OtherError) {}
 
 /// Protocol used by the opaque return.
 public protocol Shape {}
@@ -38,7 +38,7 @@ public struct Circle: Shape {
 }
 
 /// Function whose opaque return becomes concrete.
-public func opaque() -> some Shape { Circle() }
+public func opaque() -> Circle { Circle() }
 
 /// Property wrapper.
 @propertyWrapper
@@ -54,27 +54,19 @@ public struct UsesWrapper {
     /// Creates it.
     public init() {}
     /// The wrapped property.
-    @Wrapped public var value: Int = 0
+    public var value: Int = 0
 }
-
-/// Operator that is removed.
-infix operator +++
 
 /// Outer type whose nested type is removed.
 public struct Outer {
     /// Creates it.
     public init() {}
-    /// Nested type that is removed.
-    public struct Inner {
-        /// Creates it.
-        public init() {}
-    }
 }
 
 /// Protocol whose associated type gains a constraint.
 public protocol Container {
     /// The item.
-    associatedtype Item
+    associatedtype Item: Hashable
 }
 
 /// Struct whose subscript loses its setter.
@@ -83,39 +75,23 @@ public struct SubSet {
     public init() {}
     /// Subscript.
     public subscript(index: Int) -> Int {
-        get { index }
-        set {}
+        index
     }
 }
 
 /// Enum that becomes indirect.
-public enum IndirectAdded {
+public indirect enum IndirectAdded {
     /// The a.
     case a
-}
-
-extension Int {
-    /// Extension on a standard type that is removed.
-    public var doubled: Int { self * 2 }
 }
 
 /// Protocol whose extension method is removed.
 public protocol Extended {}
 
-extension Extended {
-    /// Extension method that is removed.
-    public func helper() {}
-}
-
 /// Struct whose conformance in an extension is removed.
 public struct ExtConform {
     /// Creates it.
     public init() {}
-}
-
-extension ExtConform: CustomStringConvertible {
-    /// The description.
-    public var description: String { "" }
 }
 
 /// Struct whose availability tightens.
@@ -131,4 +107,4 @@ open class InitKind {
 }
 
 /// Function with an existential parameter that becomes generic.
-public func existential(_ a: any Shape) {}
+public func existential<S: Shape>(_ a: S) {}
