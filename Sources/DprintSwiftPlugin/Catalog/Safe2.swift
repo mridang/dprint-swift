@@ -172,8 +172,6 @@ public func s2InternalToPublic() {}
 /// Function whose docs only change.
 ///
 /// New text with more detail.
-///
-/// - Parameter none: Nothing.
 public func s2Docs() {}
 
 /// Second function of a pair that swaps order.
