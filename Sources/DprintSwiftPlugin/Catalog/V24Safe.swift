@@ -1,17 +1,18 @@
 /// Function whose result becomes discardable.
+@discardableResult
 public func v24Discard() -> Int { 0 }
 
 /// Function whose parameter gains an internal name.
-public func v24Label(x: Int) {}
+public func v24Label(x y: Int) {}
 
 /// Function whose error type is spelled with any.
-public func v24Any(_ e: Error) {}
+public func v24Any(_ e: any Error) {}
 
 /// Alias whose target spelling changes.
-public typealias V24Arr = [Int]
+public typealias V24Arr = Array<Int>
 
 /// Function whose dictionary spelling changes.
-public func v24Dict(_ a: [String: Int]) {}
+public func v24Dict(_ a: Dictionary<String, Int>) {}
 
 /// Protocol that gains a default implementation.
 public protocol V24Proto {
@@ -19,14 +20,19 @@ public protocol V24Proto {
     func req()
 }
 
+extension V24Proto {
+    /// The default requirement.
+    public func req() {}
+}
+
 /// Protocol whose associated type gains a default.
 public protocol V24Assoc {
     /// The element.
-    associatedtype Item
+    associatedtype Item = Int
 }
 
 /// Function whose closure becomes escaping.
-public func v24Esc(_ f: () -> Void) {}
+public func v24Esc(_ f: @escaping () -> Void) {}
 
 /// Class whose property becomes lazy.
 public class V24Lazy {
