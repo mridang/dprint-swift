@@ -42,11 +42,11 @@ public struct V23Moves {
 /// Enum whose associated values are reordered.
 public enum V23Assoc {
     /// The case.
-    case value(Int, String)
+    case value(String, Int)
 }
 
 /// Protocol that gains a refinement.
-public protocol V23Proto {
+public protocol V23Proto: Sendable {
     /// Requirement.
     func req()
 }
@@ -56,29 +56,29 @@ public struct V23Mut {
     /// Creates it.
     public init() {}
     /// Acts.
-    public func act() {}
+    public mutating func act() {}
 }
 
 /// Struct whose initializer becomes failable.
 public struct V23Fail {
     /// Creates it.
-    public init() {}
+    public init?() {}
 }
 
 /// Struct whose initializer starts to throw.
 public struct V23Throw {
     /// Creates it.
-    public init() {}
+    public init() throws {}
 }
 
 /// Protocol whose associated type is renamed.
 public protocol V23Assoc2 {
     /// The element.
-    associatedtype Element
+    associatedtype Item
 }
 
-/// Function that moves into a type.
-public func v23Free() {}
-
 /// Holder of the moved function.
-public struct V23Holder {}
+public struct V23Holder {
+    /// Function that moved into a type.
+    public static func v23Free() {}
+}
