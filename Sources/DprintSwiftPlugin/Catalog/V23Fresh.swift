@@ -1,14 +1,14 @@
 /// Function that gains a generic parameter.
-public func v23Gen<T>(_ a: T) {}
+public func v23Gen<T, U>(_ a: T, _ b: U? = nil) {}
 
 /// Struct that gains a generic parameter.
-public struct V23Box<T> {
+public struct V23Box<T, U> {
     /// Creates it.
     public init() {}
 }
 
 /// Struct whose generic parameter gains a constraint.
-public struct V23Tight<T> {
+public struct V23Tight<T: Hashable> {
     /// Creates it.
     public init() {}
 }
@@ -18,25 +18,28 @@ public struct V23Sub {
     /// Creates it.
     public init() {}
     /// Reads by index.
-    public subscript(_ i: Int) -> Int { i }
+    subscript(_ i: Int) -> Int { i }
 }
 
 /// Struct that loses a conformance.
-public struct V23Loses: Hashable {
+public struct V23Loses {
     /// Creates it.
     public init() {}
 }
 
 /// Struct that is renamed.
-public struct V23Orig {
+public struct V23Renamed {
     /// Creates it.
     public init() {}
 }
 
 /// Struct that moves into a namespace.
-public struct V23Moves {
-    /// Creates it.
-    public init() {}
+public enum V23Space {
+    /// Struct that moves into a namespace.
+    public struct V23Moves {
+        /// Creates it.
+        public init() {}
+    }
 }
 
 /// Enum whose associated values are reordered.
