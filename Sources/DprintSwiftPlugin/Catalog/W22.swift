@@ -4,14 +4,20 @@ public struct W22Host {
     public init() {}
     /// One.
     public func one() {}
+    /// Two.
+    public func two() {}
 }
 
 /// Class that gains a method and a convenience initializer.
 public class W22Cls {
     /// Creates it.
     public init() {}
+    /// Creates it with a value.
+    public convenience init(a: Int) { self.init() }
     /// One.
     public func one() {}
+    /// Two.
+    public func two() {}
 }
 
 /// Protocol whose requirement gains a default.
@@ -20,32 +26,42 @@ public protocol W22Proto {
     func req()
 }
 
+extension W22Proto {
+    /// Default requirement.
+    public func req() {}
+}
+
 /// Function whose parameter widens.
-public func w22Wide(_ a: Int) {}
+public func w22Wide(_ a: Int?) {}
 
 /// Function whose return narrows.
-public func w22Narrow() -> Int? { 1 }
+public func w22Narrow() -> Int { 1 }
 
 /// Function whose constraint loosens.
-public func w22Loose<T: Hashable>(_ a: T) {}
+public func w22Loose<T: Equatable>(_ a: T) {}
 
 /// Struct that gains a conformance.
-public struct W22Desc {
+public struct W22Desc: CustomStringConvertible {
     /// Creates it.
     public init() {}
     /// The value.
     public var a: Int = 0
+    /// The description.
+    public var description: String { "" }
 }
 
 /// Function whose internal parameter name changes.
-public func w22Name(label a: Int) {}
+public func w22Name(label b: Int) {}
 
 /// Struct whose property gains a setter.
 public struct W22Prop {
     /// Creates it.
     public init() {}
     /// The value.
-    public var x: Int { 1 }
+    public var x: Int {
+        get { 1 }
+        set {}
+    }
 }
 
 /// Struct whose setter becomes public.
@@ -53,7 +69,7 @@ public struct W22Setter {
     /// Creates it.
     public init() {}
     /// The value.
-    public internal(set) var x: Int = 0
+    public var x: Int = 0
 }
 
 /// Struct that gains a static constant.
@@ -62,18 +78,27 @@ public struct W22Consts {
     public init() {}
     /// The first.
     public static let a = 1
+    /// The second.
+    public static let b = 2
 }
 
 /// Function that gains an attribute.
+@discardableResult
 public func w22Discard() -> Int { 1 }
 
 /// Function that gains inlinable.
+@inlinable
 public func w22Inline() -> Int { 1 }
 
 /// Struct that gains a nested type.
 public struct W22Outer {
     /// Creates it.
     public init() {}
+    /// Inner.
+    public struct Inner {
+        /// Creates it.
+        public init() {}
+    }
 }
 
 /// Struct that gains a subscript.
@@ -82,17 +107,23 @@ public struct W22Sub {
     public init() {}
     /// By index.
     public subscript(i: Int) -> Int { i }
+    /// By name.
+    public subscript(s: String) -> Int { s.count }
 }
 
 /// Struct that gains an operator.
 public struct W22Vec {
     /// Creates it.
     public init() {}
+    /// Adds two vectors.
+    public static func + (a: W22Vec, b: W22Vec) -> W22Vec { a }
 }
 
 extension Array {
     /// First element or nil.
     public func w22First() -> Element? { first }
+    /// Second element or nil.
+    public func w22Second() -> Element? { count > 1 ? self[1] : nil }
 }
 
 /// Function that is removed.
@@ -203,3 +234,27 @@ public struct W22Static {
     /// Make.
     public static func make() {}
 }
+
+/// Brand new function.
+public func w22NewFunc() {}
+
+/// Brand new struct.
+public struct W22NewStruct {
+    /// Creates it.
+    public init() {}
+}
+
+/// Brand new enum.
+public enum W22NewEnum {
+    /// One.
+    case one
+}
+
+/// Brand new protocol.
+public protocol W22NewProto {
+    /// Requirement.
+    func req()
+}
+
+/// Brand new alias.
+public typealias W22NewAlias = String
