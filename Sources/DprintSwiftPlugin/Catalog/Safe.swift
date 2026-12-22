@@ -1,6 +1,9 @@
 /// Function that is unchanged.
 public func anchor() {}
 
+/// Function that is unchanged and is moved later.
+public func s2Moved() {}
+
 /// Struct that stays and gains a method.
 public struct SafeStruct {
     /// Creates it.
