@@ -95,42 +95,35 @@ extension Array {
     public func w22First() -> Element? { first }
 }
 
-/// Function that is removed.
-public func w22Gone() {}
-
 /// Struct that loses a method.
 public struct W22Methods {
     /// Creates it.
     public init() {}
     /// Alpha.
     public func alpha() {}
-    /// Beta.
-    public func beta() {}
 }
 
 /// Function whose parameter type changes.
-public func w22ParamType(_ a: Int) {}
+public func w22ParamType(_ a: String) {}
 
 /// Function whose return type changes.
-public func w22Return() -> Int { 1 }
+public func w22Return() -> String { "" }
 
 /// Function that gains a required parameter.
-public func w22NeedsArg(_ a: Int) {}
+public func w22NeedsArg(_ a: Int, _ b: Int) {}
 
 /// Struct whose property type changes.
 public struct W22PropType {
     /// Creates it.
     public init() {}
     /// The count.
-    public var count: Int = 0
+    public var count: String = ""
 }
 
 /// Enum that loses a case.
 public enum W22Level {
     /// Low.
     case low
-    /// Mid.
-    case mid
     /// High.
     case high
 }
@@ -139,24 +132,24 @@ public enum W22Level {
 public protocol W22Req {
     /// A.
     func a()
+    /// B.
+    func b()
 }
 
 /// Class that loses an initializer.
 public class W22Init {
     /// Creates it.
     public init() {}
-    /// Creates it with a value.
-    public init(a: Int) {}
 }
 
 /// Function that starts to throw.
-public func w22Throws() {}
+public func w22Throws() throws {}
 
 /// Function that becomes asynchronous.
-public func w22Async() {}
+public func w22Async() async {}
 
 /// Function whose argument label changes.
-public func w22Label(a: Int) {}
+public func w22Label(b: Int) {}
 
 /// Struct whose property loses its setter.
 public struct W22Setless {
@@ -165,35 +158,31 @@ public struct W22Setless {
     /// The value.
     public var x: Int {
         get { 1 }
-        set {}
     }
 }
 
 /// Struct that loses a conformance.
-public struct W22Conf: Equatable {
+public struct W22Conf {
     /// Creates it.
     public init() {}
 }
 
 /// Function whose constraint tightens.
-public func w22Tight<T>(_ a: T) {}
-
-/// Alias that is removed.
-public typealias W22Alias = Int
+public func w22Tight<T: Hashable>(_ a: T) {}
 
 /// Struct that becomes a class.
-public struct W22Kind {
+public class W22Kind {
     /// Creates it.
     public init() {}
 }
 
 /// Function that loses a default.
-public func w22Default(a: Int = 0) {}
+public func w22Default(a: Int) {}
 
 /// Enum whose associated value changes.
 public enum W22Assoc {
     /// Value.
-    case v(Int)
+    case v(String)
 }
 
 /// Struct whose static method becomes an instance method.
@@ -201,5 +190,5 @@ public struct W22Static {
     /// Creates it.
     public init() {}
     /// Make.
-    public static func make() {}
+    public func make() {}
 }
