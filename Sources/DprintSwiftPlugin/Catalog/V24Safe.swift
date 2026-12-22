@@ -33,7 +33,7 @@ public class V24Lazy {
     /// Creates it.
     public init() {}
     /// The value.
-    public var value: Int = 1
+    public lazy var value: Int = 1
 }
 
 /// Class whose property becomes weak.
@@ -41,7 +41,7 @@ public class V24Weak {
     /// Creates it.
     public init() {}
     /// The delegate.
-    public var delegate: AnyObject?
+    public weak var delegate: AnyObject?
 }
 
 /// Final class whose method gains final.
@@ -49,7 +49,7 @@ public final class V24Final {
     /// Creates it.
     public init() {}
     /// Runs.
-    public func run() {}
+    public final func run() {}
 }
 
 /// Struct whose stored property becomes computed.
@@ -57,7 +57,7 @@ public struct V24Comp {
     /// Creates it.
     public init() {}
     /// The value.
-    public var x: Int = 0
+    public var x: Int { get { 0 } set {} }
 }
 
 /// Struct whose property gains an observer.
@@ -65,17 +65,17 @@ public struct V24Obs {
     /// Creates it.
     public init() {}
     /// The value.
-    public var x: Int = 0
+    public var x: Int = 0 { didSet {} }
 }
 
 /// Function whose availability is lowered.
-@available(macOS 14.0, *)
+@available(macOS 13.0, *)
 public func v24Avail() {}
 
 /// Enum whose cases are reordered.
 public enum V24Order {
-    /// The first case.
-    case a
     /// The second case.
     case b
+    /// The first case.
+    case a
 }
