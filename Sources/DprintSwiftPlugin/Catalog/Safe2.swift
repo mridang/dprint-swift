@@ -27,6 +27,9 @@ public actor S2NewActor {
 }
 
 /// New operator.
+infix operator **
+
+/// New operator function.
 public func ** (a: Int, b: Int) -> Int { a }
 
 /// Function that gains an overload next to it.
