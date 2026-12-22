@@ -103,7 +103,7 @@ public struct K3Static {
 }
 
 /// Global that becomes a constant.
-public var k3Global: Int = 0
+nonisolated(unsafe) public var k3Global: Int = 0
 
 /// Function that loses a parameter.
 public func k3Param(a: Int, b: Int) {}
