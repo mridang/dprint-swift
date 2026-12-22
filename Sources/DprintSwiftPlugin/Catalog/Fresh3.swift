@@ -1,51 +1,51 @@
 /// Function whose label is renamed.
-public func k3Label(a: Int) {}
+public func k3Label(b: Int) {}
 
 /// Function whose default is removed.
-public func k3Default(a: Int = 0) {}
+public func k3Default(a: Int) {}
 
 /// Struct whose var becomes let.
 public struct K3VarLet {
     /// Creates it.
     public init() {}
     /// The value.
-    public var value: Int = 0
+    public let value: Int = 0
 }
 
 /// Class whose public init becomes internal.
 public class K3Init {
     /// Creates it.
-    public init() {}
+    init() {}
 }
 
 /// Protocol that gains a requirement without a default.
 public protocol K3Req {
     /// Existing.
     func a()
+    /// New.
+    func b()
 }
 
 /// Enum that loses a case.
 public enum K3CaseRemoved {
     /// The a.
     case a
-    /// The b.
-    case b
 }
 
 /// Enum that renames a case.
 public enum K3CaseRenamed {
     /// The a.
-    case a
+    case z
 }
 
 /// Function that starts to throw.
-public func k3Throws() {}
+public func k3Throws() throws {}
 
 /// Function that becomes async.
-public func k3Async() {}
+public func k3Async() async {}
 
 /// Class that becomes final.
-public class K3Final {
+public final class K3Final {
     /// Creates it.
     public init() {}
 }
@@ -54,12 +54,10 @@ public class K3Final {
 public struct K3MethodRemoved {
     /// Creates it.
     public init() {}
-    /// The method.
-    public func gone() {}
 }
 
 /// Function whose return becomes optional.
-public func k3Optional() -> Int { 1 }
+public func k3Optional() -> Int? { 1 }
 
 /// Parent protocol.
 public protocol K3Parent {
@@ -68,24 +66,24 @@ public protocol K3Parent {
 }
 
 /// Child protocol that loses its parent.
-public protocol K3Child: K3Parent {}
+public protocol K3Child {}
 
 /// Struct whose property becomes optional.
 public struct K3PropOpt {
     /// Creates it.
     public init() {}
     /// The value.
-    public var value: Int = 0
+    public var value: Int? = 0
 }
 
 /// Function whose generic constraint tightens.
-public func k3Tighten<T>(_ a: T) {}
+public func k3Tighten<T: Hashable>(_ a: T) {}
 
 /// Function whose parameter becomes inout.
-public func k3Inout(_ a: Int) {}
+public func k3Inout(_ a: inout Int) {}
 
 /// Alias whose target changes.
-public typealias K3Alias = Int
+public typealias K3Alias = String
 
 /// Base class.
 public class K3Base {
@@ -94,28 +92,28 @@ public class K3Base {
 }
 
 /// Subclass that loses its superclass.
-public class K3Sub: K3Base {}
+public class K3Sub {}
 
 /// Struct whose method stops being static.
 public struct K3Static {
     /// The method.
-    public static func m() {}
+    public func m() {}
 }
 
 /// Global that becomes a constant.
-nonisolated(unsafe) public var k3Global: Int = 0
+public let k3Global: Int = 0
 
 /// Function that loses a parameter.
-public func k3Param(a: Int, b: Int) {}
+public func k3Param(a: Int) {}
 
 /// Struct that loses Hashable.
-public struct K3Hash: Hashable {
+public struct K3Hash {
     /// Creates it.
     public init() {}
 }
 
 /// Enum whose raw type changes.
-public enum K3Raw: Int {
+public enum K3Raw: String {
     /// The a.
-    case a = 1
+    case a = "1"
 }
